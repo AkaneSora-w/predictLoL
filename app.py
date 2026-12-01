@@ -1949,6 +1949,6 @@ with github_col:
 
         st.link_button(
             "View project on GitHub",
-            "https://github.com/MelaniaLeonelli/predictLoL",
+            "https://github.com/AkaneSora-w/predictLoL",
             use_container_width=True,
         )
