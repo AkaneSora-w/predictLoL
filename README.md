@@ -14,6 +14,14 @@ PredictLoL is a machine learning project designed to predict the outcome of rank
 
 The project investigates how early-game advantages can help predict the winning team through statistical analysis, feature engineering and supervised learning. It also provides an interactive web application for exploring predictions using trained classification models.
 
+## Dataset
+
+The project uses the [League of Legends Diamond Ranked Games (10 min)](https://www.kaggle.com/datasets/bobbyscience/league-of-legends-diamond-ranked-games-10-min) dataset available on Kaggle.
+
+The dataset contains early-game statistics collected during the first 10 minutes of Diamond-tier ranked matches.
+
+The `data/` directory includes both the original dataset and the processed training and test sets used for model training and evaluation.
+
 ## Key Features
 
 - Exploratory Data Analysis (EDA) of early-game statistics.
@@ -61,13 +69,15 @@ The project considers early-game information related to team economy, experience
 
 ```text
 predictLoL/
+├── data/                # Original and processed datasets
 ├── models/              # Trained models and feature scaler
 ├── notebooks/           # Analysis and experimentation notebooks
 ├── app.py               # Streamlit application
 ├── prep_functions.py    # Data preprocessing utilities
 ├── test.py              # Test script
-├── requirements.txt     # Python dependencies
+├── requirements.txt    # Python dependencies
 ├── PredictLol.pdf       # Project report
+├── .gitignore           # Git ignore rules
 └── README.md            # Project documentation
 ```
 
@@ -115,6 +125,19 @@ Open [http://localhost:8501](http://localhost:8501) in your browser.
 4. Review the confidence estimate when supported by the selected model.
 
 ## Results and Documentation
+
+The following table summarizes the performance of the six evaluated classification models.
+
+| Model | Accuracy | Precision | Recall | F1-Score |
+| --- | ---: | ---: | ---: | ---: |
+| Logistic Regression | 72.12% | 71.82% | 72.62% | 72.21% |
+| Decision Tree | 72.06% | **73.43%** | 68.97% | 71.13% |
+| Random Forest | **72.47%** | 72.51% | 72.21% | **72.36%** |
+| Support Vector Machine | 71.66% | 71.56% | 71.70% | 71.63% |
+| K-Nearest Neighbors | 70.75% | 70.56% | 70.99% | 70.78% |
+| Gaussian Naive Bayes | 71.15% | 71.58% | 69.98% | 70.77% |
+
+Random Forest achieved the highest accuracy and F1-score among the evaluated models.
 
 For the detailed analysis, experimental methodology and model evaluation, refer to the [project report](./PredictLol.pdf) and the [Jupyter notebooks](./notebooks/).
 
